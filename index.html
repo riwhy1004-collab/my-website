@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>심야괴담</title>
+  <meta name="description" content="직접 겪었거나 지어낸 무서운 이야기를 올리고 읽는 커뮤니티 (체험용)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1. 맨 위 -->
+  <header class="site-header">
+    <h1 class="site-name">심야괴담</h1>
+    <p class="site-tagline">불을 끄고 읽으세요.</p>
+    <a class="jump-link" href="#write">내 이야기 올리기 ↓</a>
+  </header>
+
+  <main>
+    <!-- 2. 기본 기능 : 이야기 목록 -->
+    <section class="section" aria-labelledby="list-title">
+      <h2 id="list-title" class="section-title">이야기 목록</h2>
+      <div class="filters" role="group" aria-label="분류 고르기">
+        <button type="button" class="filter is-active" data-category="전체" aria-pressed="true">전체</button>
+        <button type="button" class="filter" data-category="괴담" aria-pressed="false">괴담</button>
+        <button type="button" class="filter" data-category="실화" aria-pressed="false">실화</button>
+        <button type="button" class="filter" data-category="도시전설" aria-pressed="false">도시전설</button>
+        <button type="button" class="filter" data-category="창작" aria-pressed="false">창작</button>
+      </div>
+      <p class="list-hint">제목을 누르면 이야기가 펼쳐집니다.</p>
+      <ul id="story-list" class="story-list"></ul>
+      <p id="empty-message" class="empty" hidden>이 분류에는 아직 아무 이야기도 없습니다. 조용하네요.</p>
+    </section>
+
+    <!-- 3. 추가 기능 : 이야기 올리기 -->
+    <section id="write" class="section" aria-labelledby="write-title">
+      <h2 id="write-title" class="section-title">이야기 올리기</h2>
+      <p class="trial-note">체험용 · 글은 이 브라우저에만 저장되고 어디로도 보내지 않습니다.</p>
+      <form id="story-form" class="form" novalidate>
+        <label class="field">
+          <span>닉네임</span>
+          <input name="nickname" maxlength="20" autocomplete="off" placeholder="[예시] 복도 끝 방" required>
+        </label>
+        <label class="field">
+          <span>분류</span>
+          <select name="category" required>
+            <option value="">고르세요</option>
+            <option>괴담</option>
+            <option>실화</option>
+            <option>도시전설</option>
+            <option>창작</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>제목</span>
+          <input name="title" maxlength="80" autocomplete="off" placeholder="[예시] 그날 밤 복도에서 들린 소리" required>
+        </label>
+        <label class="field">
+          <span>본문</span>
+          <textarea name="body" maxlength="5000" rows="8" placeholder="[예시] 기억나는 대로 천천히 적어 주세요." required></textarea>
+        </label>
+        <p id="form-message" class="form-message" role="status"></p>
+        <button type="submit" class="btn btn-accent">올리기</button>
+      </form>
+    </section>
+
+    <!-- 4. 이용 안내 -->
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>[예시] 제가 올린 이야기는 어디에 저장되나요?</summary>
+        <p>[예시] 지금 쓰고 있는 이 브라우저 안에만 저장됩니다. 다른 사람이나 다른 기기에서는 보이지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>[예시] 원하는 분류의 이야기만 볼 수 있나요?</summary>
+        <p>[예시] 목록 위의 분류 버튼(괴담, 실화, 도시전설, 창작)을 누르면 그 분류의 이야기만 보입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>[예시] 올린 이야기를 지우고 싶어요.</summary>
+        <p>[예시] 맨 아래 '체험 데이터 지우기' 버튼을 누르면 올린 이야기, 댓글, '무서워요'가 모두 지워지고 처음 상태로 돌아갑니다.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- 5. 맨 아래 -->
+  <footer class="site-footer">
+    <p>체험용 사이트입니다. 글은 이 브라우저에만 저장됩니다.</p>
+    <button type="button" id="reset-button" class="btn">체험 데이터 지우기</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
